@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Tip calculator app</title>
+    <style>
+        .font1{
+            font-family: "Space Mono",sans-serif;
+            font-size: 48px;
+            line-height: 71px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        .font3{
+            font-family: "Space Mono",sans-serif;
+            font-size: 24px;
+            line-height: 36px;
+            font-weight: 700;
+        }
+        .font4{
+            font-family: "Space Mono",sans-serif;
+            font-size: 20px;
+            line-height: 30px;
+            font-weight: 700;
+        }
+        .font5{
+            font-family: "Space Mono",sans-serif;
+            font-size: 16px;
+            line-height: 24px;
+            font-weight: 700;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #c5e4e7;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            gap: 88px;
+        }
+        .card {
+            display: flex;
+            width: 800px;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .left {
+            flex: 1;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        .right {
+            flex: 1;
+            background-color: #004445;
+            padding: 40px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #004445;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 5px;
+        }
+        .title span {
+            display: block;
+            color: #3d6666;
+        }
+        .label {
+            color: #717D7D;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .input-container {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .input-container input {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            text-align: right;
+            box-sizing: border-box;
+            background-color: #dfeaeb;
+            color: #00474b;
+        }
+        .input-container::before {
+            content: '$';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #717D7D;
+            font-size: 18px;
+        }
+        .tip-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .tip-button {
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: #004445;
+            color: white;
+            cursor: pointer;
+        }
+        .tip-button:hover {
+            background-color: #003333;
+        }
+        .custom-tip {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            box-sizing: border-box;
+            background-color: white;
+            color: #004445;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 96px;
+            margin-bottom: 30px;
+        }
+        .result-label {
+            color: #E3F8FF;
+            font-size: 14px;
+        }
+        .result-value {
+            color: #00FFB8;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        .reset-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0d686d;
+            color: #004445;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .reset-button:hover {
+            background-color: #00e0a0;
+        }
+        .number-of-people-container input {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            border:none;
+            border-radius: 5px;
+            text-align: right;
+            box-sizing: border-box;
+            background-color: #dfeaeb;
+            color: #00474b;
+        }    
+        .texts{
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">
+        <span>S P L I</span>
+        <span>T T E R</span>
+    </div>
+    <div class="card">
+        <div class="left">
+            <div class="input-group">
+                <div class="label"><p class="font5">Bill</p></div>
+                <div class="input-container">
+                    <input type="number" id="bill" value="0" class="font3">
+                </div>
+            </div>
+            <div class="label font5">Select Tip %</div>
+            <div class="tip-buttons">
+                <button class="tip-button font3" data-tip="5">5%</button>
+                <button class="tip-button font3" data-tip="10">10%</button>
+                <button class="tip-button font3" data-tip="15">15%</button>
+                <button class="tip-button font3" data-tip="25">25%</button>
+                <button class="tip-button font3" data-tip="50">50%</button>
+                <input type="number" class="custom-tip" placeholder="Custom">
+            </div>
+            <div class="texts">
+                <div class="label font5">Number of People</div>
+                <div class="label font5" id="err" style="display: none;text-align: right;color: #e17052;">Can’t be zero</div>
+            </div>
+            <div class="number-of-people-container">
+                <input type="number" id="people" value="0" class="font3">
+            </div>
+        </div>
+        <div class="right">
+            <div>
+                <div class="result-item">
+                    <div class="a">
+                        <div class="result-label font5">Tip Amount</div>
+                        <div class="result-label font6" style="color: #7f9d9f;">/ person</div>
+                    </div>
+                    <div class="result-value font1" id="tipAmount" style="color: #26c2ae;">$0.00</div>
+                </div>
+                <div class="result-item">
+                    <div>
+                        <div class="result-label font5" >Total</div>
+                        <div class="result-label font6" style="color: #7f9d9f;">/ person</div>
+                    </div>
+                    <div class="result-value font1" id="totalAmount" style="color: #26c2ae;">$0.00</div>
+                </div>
+            </div>
+            <button class="reset-button font4" id="reset">RESET</button>
+        </div>
+    </div>
+    <script>
+        const btns = document.querySelector(".tip-buttons")
+        btns.addEventListener("click",calculate)
+        function calculate(e){
+            if (e.target.tagName === "BUTTON"){
+                let discount =parseFloat(e.target.dataset.tip)/100
+                const billsInput = document.querySelector("#bill")
+                const peopleInput = document.querySelector("#people")
+                let bill = parseInt(billsInput.value)
+                let people = parseInt(peopleInput.value)
+                isOk(people,bill,discount)
+            }     
+        }
+        function isOk(people,bill,discount){
+            if (people > 0){
+                getAmount(people,bill,discount)
+            }else{
+                printError()
+            }
+        }
+
+        function getAmount(people,bill,discount){
+            let tipAmount = bill*discount/people
+            let total = bill*(1+discount)/people
+            renderBtn(tipAmount,total)
+        }
+
+        function renderBtn(tipAmount,total){
+            document.querySelector("#tipAmount").textContent ="$"+ tipAmount.toFixed(2)
+            document.querySelector("#totalAmount").textContent ="$"+ total.toFixed(2)
+        }
+
+        function printError(){
+            document.querySelector("#err").style.display = "block"
+            const peopleInput = document.querySelector("#people")
+            peopleInput.style.border = "3px solid #e17052"
+        }
+        const reset = document.querySelector("#reset")
+        reset.addEventListener("click",function(e){
+            document.querySelector("#err").style.display = "none"
+            const peopleInput = document.querySelector("#people")
+            peopleInput.style.border = "none"
+            document.querySelector("#tipAmount").textContent ="$0.00"
+            document.querySelector("#totalAmount").textContent ="$0.00"
+        })
+    </script>
+</body>
+</html>
